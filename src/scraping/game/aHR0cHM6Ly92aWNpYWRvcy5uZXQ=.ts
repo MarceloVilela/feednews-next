@@ -21,18 +21,24 @@ class P0rt4 implements ISource {
 
     const getContent = (elPost: Element) => {
       return {
-        link: elPost.querySelector("h4 a")?.getAttribute("href"),
-        title: replaceSpaces(String(elPost.querySelector("h4 a")?.textContent)),
-        thumb: elPost.querySelector("[data-src]")?.getAttribute("data-src"),
+        link: elPost.querySelector("h2 a, h3 a")?.getAttribute("href"),
+        title: replaceSpaces(
+          String(elPost.querySelector("h2 a, h3 a")?.textContent),
+        ),
+        thumb: elPost.querySelector("img")?.getAttribute("src"),
         created_at: replaceSpaces(
           String(
-            elPost.querySelector(".home-hero-meta")?.textContent.split("•")[1],
+            elPost.querySelector(".pvn-meta")?.textContent.split("·").pop(),
           ),
         ),
       };
     };
 
-    const postsData = [...document.querySelectorAll("article.vgdb-post-card")]
+    const postsData = [
+      ...document.querySelectorAll(
+        "article.pvn-capa-item, article.pvn-card, article.pvn-linha",
+      ),
+    ]
       .map((elPost) => getContent(elPost))
       .filter((elPost) => elPost.thumb && elPost.title != "undefined");
 
