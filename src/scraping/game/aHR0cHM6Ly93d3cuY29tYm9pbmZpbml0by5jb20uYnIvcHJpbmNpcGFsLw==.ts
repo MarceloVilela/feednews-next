@@ -27,7 +27,7 @@ class C0mb0 implements ISource {
         title: replaceSpaces(
           String(elPost.querySelector(".elementor-post__title a")?.textContent),
         ),
-        thumb: elPost.querySelector("img")?.getAttribute("data-src"),
+        thumb: elPost.querySelector("img")?.getAttribute("src"),
         created_at: replaceSpaces(
           String(elPost.querySelector(".elementor-post-date")?.textContent),
         ),
