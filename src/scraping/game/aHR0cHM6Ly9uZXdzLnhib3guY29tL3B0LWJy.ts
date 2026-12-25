@@ -21,8 +21,8 @@ class XbW1r implements ISource {
 
     const getContent = (elPost: Element) => {
       return {
-        link: elPost.getAttribute("href"),
-        title: elPost.querySelector(".ep__t")?.textContent,
+        link: elPost.querySelector("h2 a, h3 a")?.getAttribute("href"),
+        title: elPost.querySelector("h2 a, h3 a")?.textContent,
         thumb: elPost.querySelector("img")?.getAttribute("src"),
         created_at: replaceSpaces(
           String(elPost.querySelector(".elementor-post-date")?.textContent),
@@ -30,9 +30,9 @@ class XbW1r implements ISource {
       };
     };
 
-    const postsData = [
-      ...document.querySelectorAll(".cat-grid .ep"),
-    ].map((elPost) => getContent(elPost));
+    const postsData = [...document.querySelectorAll("article")].map((elPost) =>
+      getContent(elPost),
+    );
     //.filter((elPost) => elPost.thumb && elPost.title != "undefined");
 
     return { posts: [...postsData] };

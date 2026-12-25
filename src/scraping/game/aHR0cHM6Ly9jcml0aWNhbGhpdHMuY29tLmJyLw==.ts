@@ -21,20 +21,18 @@ class Cr1t1 implements ISource {
 
     const getContent = (elPost: Element) => {
       return {
-        link: elPost.querySelector(".td-module-title a")?.getAttribute("href"),
+        link: elPost.querySelector("a")?.getAttribute("href"),
         title: replaceSpaces(
-          String(elPost.querySelector(".td-module-title a")?.textContent),
+          String(elPost.querySelector("h3")?.textContent),
         ),
-        thumb: elPost
-          .querySelector("[data-img-url]")
-          ?.getAttribute("data-img-url"),
+        thumb: elPost.querySelector("img")?.getAttribute("data-src"),
         created_at: replaceSpaces(
-          String(elPost.querySelector(".td-module-date")?.textContent),
+          String(elPost.querySelector("time")?.textContent),
         ),
       };
     };
 
-    const postsData = [...document.querySelectorAll(".td-category-pos-")]
+    const postsData = [...document.querySelectorAll(".chl-linha, .chl-card")]
       .map((elPost) => getContent(elPost))
       .filter((elPost) => elPost.thumb && elPost.title != "undefined");
 
